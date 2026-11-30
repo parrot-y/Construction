@@ -52,6 +52,9 @@ async function expectNoXOverflow(page: Page, label: string) {
 }
 
 test.describe('console 360px overflow sweep', () => {
+  // ~36 routes × (load + settle + possible re-measure) — needs headroom
+  // beyond the 120s default on loaded dev hosts.
+  test.setTimeout(360_000);
   test('every console section tab fits a 360px viewport', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await uiLogin(page);
