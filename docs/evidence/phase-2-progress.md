@@ -41,8 +41,11 @@
   `aria-label`, icon/avatar buttons' accessible names now contain their
   visible text, and a codebase-wide contrast pass (chromatic `text/bg`
   300–600 → 700, `text-slate-400` → `text-slate-600`, light-mode only —
-  `dark:` variants untouched). Remaining: moderate/minor axe findings are
-  reported but don't gate; per-page keyboard/focus walkthrough still open.
+  `dark:` variants untouched). Keyboard/focus walkthrough DONE:
+  `e2e/tests/keyboard-nav.spec.ts` proves the login form is fully
+  keyboard-operable, a 40-stop console tab walk never focuses invisible
+  or non-interactive elements, and overlays dismiss on Escape — green on
+  chromium + mobile-390.
 
 ## Session 2 additions (commit cd49cfd)
 - Fabricated defaults removed from VarianceMonitorCard, BudgetSummaryCard,
