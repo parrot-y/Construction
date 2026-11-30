@@ -3,6 +3,7 @@ import { formatKes, ResponsiveTable } from '../ui';
 import MilestoneTimeline, { TimelineItem} from './MilestoneTimeline';
 import { statusLabel } from '../lib/status-labels';
 import { api, apiErrorMessage } from '../lib/api';
+import { formatDate } from '../lib/format';
 
 export type ClientDashboardView = 'overview' | 'sites' | 'messages' | 'quotes' | 'reporting' | 'request' | 'account';
 export type ClientCurrencyCode = 'KES' | 'USD' | 'GBP' | 'EUR' | 'AED';
@@ -543,7 +544,7 @@ export const CertifiedIpcsCard: React.FC<{
               cells: [
                 { content: c.certificate_no, className: 'font-mono tabular-nums font-bold text-slate-800' },
                 { content: `${c.period_start} → ${c.period_end}`, className: 'text-slate-700' },
-                { content: c.certified_at ? c.certified_at.split('T')[0] : '—', className: 'text-slate-500 font-mono tabular-nums' },
+                { content: c.certified_at ? formatDate(c.certified_at) : '—', className: 'text-slate-500 tabular-nums' },
                 { content: formatWithCurrency(c.this_period_amount), className: 'font-mono tabular-nums font-bold text-slate-900' },
                 { content: formatWithCurrency(c.retention_held), className: 'tabular-nums text-amber-700' },
                 { content: formatWithCurrency(c.net_payable), className: 'tabular-nums font-bold text-emerald-700' },

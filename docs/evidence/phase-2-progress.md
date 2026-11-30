@@ -12,8 +12,12 @@
 - Mobile check: landing scrollWidth == clientWidth at 390px (no overflow).
 
 ## Still open (not claimed)
-- `font-mono` sweep: ~480 usages remain; mono is legitimate for codes/numbers
-  but many are decorative — needs case-by-case review, not a blanket codemod.
+- `font-mono` audit DONE: all 77 usages reviewed case-by-case — 75 are
+  legitimate (document numbers, KRA PINs, worker/equipment codes, amounts
+  with `tabular-nums`, `<code>` URLs/signatures). The 2 decorative date
+  usages (announcement read-receipt, client-dashboard certified date)
+  dropped `font-mono`; the latter also moved from raw `split('T')[0]` to
+  `formatDate`.
 - Legacy views still carry ad-hoc card/spacing patterns; full migration to
   `ui/` primitives is incremental. Sections migrated so far: PeopleSection
   (9 cards; also removed a duplicated subcontractors/suppliers directory
