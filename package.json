@@ -12,11 +12,11 @@
     "postinstall": "node scripts/patch-hyphenate.cjs"
   },
   "devDependencies": {
-    "@types/node": "^22.13.10",
-    "playwright-core": "^1.65.0",
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.1",
     "tsx": "^4.23.15",
-    "turbo": "^2.4.4",
-    "typescript": "^5.8.2",
-    "vitest": "^3.0.7"
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
